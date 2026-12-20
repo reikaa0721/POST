@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POST / 2050 · Isle Systems</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f3ee;color:#10262b;font:17px/1.45 Arial,sans-serif;margin:0}main{max-width:1380px;margin:auto;padding:0 4%}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}header{height:74px}b{letter-spacing:-.05em;font-size:23px}a,button{color:inherit;cursor:pointer}button{font:inherit;background:none;border:none;padding:0}button:hover,a:hover{opacity:.73}a{text-underline-offset:4px}small,.mono,footer{font:13px/1.5 monospace;letter-spacing:.075em;text-transform:uppercase}.film{position:relative;margin:auto;max-width:calc(143vh - 160px)}video{display:block;width:100%;aspect-ratio:16/9;background:#10262b;border-radius:19px}.action,#watch{background:#0d282d;color:white;border-radius:40px;padding:14px 23px;font-size:16px}#watch{position:absolute;bottom:10%;left:6%;display:flex;gap:18px;align-items:center}#watch[hidden],[hidden]{display:none!important}footer{border-top:1px solid #10262b33;padding:24px 0;margin:48px auto 0}h1{font-weight:400;letter-spacing:-.055em;line-height:1.03;font-size:clamp(40px,5.5vw,84px);margin:28px 0}p{max-width:540px;font-size:19px;color:#48595a}#lab{padding:42px 0}.panel{display:grid;grid-template-columns:1fr 2fr;gap:16px;margin:30px auto}article{border-radius:26px;padding:26px;background:#fff;min-width:0}img{width:100%;border-radius:14px;margin:22px 0 10px}.field{background:linear-gradient(130deg,#06141a,#173840,#08181f);color:#e6fff8;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}canvas{width:100%;height:auto}input{accent-color:#f7824e;flex:1;min-width:32px}.swatch{display:flex;gap:8px;margin:24px 0}.swatch button{border-radius:100%;width:38px;height:38px;border:2px solid white}.swatch button[aria-pressed=true]{outline:2px solid #123}#notice{font-size:16px}#log{margin:18px 0;color:#537370;white-space:pre-wrap}svg{height:21px;vertical-align:middle;margin-right:8px}.bar{margin:20px auto;display:flex;gap:20px;overflow:auto;padding:3px 0}.bar button{white-space:nowrap;font:14px monospace}.bar button.active{color:#b54317}.big{font-size:clamp(26px,3.6vw,50px);letter-spacing:-.04em}
+@media(max-width:750px){header{height:58px;font-size:15px}.panel{grid-template-columns:1fr}.field{grid-row:1}article{padding:20px}#watch{padding:9px 14px;font-size:13px;bottom:7%}#watch small{display:none}.row{flex-wrap:wrap}.action{padding:11px 17px}footer{font-size:10px}#lab{padding:12px 0}video{border-radius:10px}.bar{gap:16px}h1{margin-top:14px}#stage{display:none}}
+</style>
+<main>
+<header><b><svg viewBox="0 0 42 30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="6"><path d="M3 27l10-12M16 27L26 9M29 27L39 3"/></svg>POST</b><small id="stage">Isle Systems &nbsp; / &nbsp; 2050</small><button id="toggle">Open studio →</button></header>
+<section id="theatre"><div class="film"><video id="film" preload="none" playsinline poster="poster.jpg" src="POST-2050.mp4"><track kind="subtitles" srclang="zh-CN" label="简体中文" src="cn.vtt"></video>
+<button id="watch">▶ Play film <small>02:00</small></button></div>
+<div class="bar" id="chapters"></div>
+<h1>Computing, reimagined.</h1>
+<p>From the first blinking cursor to a wave of light above the sea. A two-minute film about an operating system that follows an idea from a private memory to a public stage.</p></section>
+<section hidden id="lab">
+<div class="mono">Local demo  /  Algarve  +  June 2048</div>
+<h1>Turn our coast trip<br>into a light show.</h1>
+<div class="panel"><article><small>Memory atlas</small><img src="surf.jpg" alt="Sunlit breaking wave"><div class="row"><b>Breakwater</b><small>Surf.wav</small></div>
+<div class="swatch" id="colors"></div><small id="tone">Sea glass</small></article>
+<article class="field"><div class="row"><small>Light field  /  Live</small><button id="freeze">Pause</button></div><canvas width="1400" height="590" id="wave"></canvas><label class="row">Motion<input id="gain" type="range" min="0" max="100" value="65"><output id="amount">65%</output></label></article></div>
+<div class="row"><div><div class="big">Cove Stage</div><div id="notice">Only the light field can leave your device.</div></div><button class="action" id="grant">Allow once</button></div><div class="mono" id="log">Local simulation  /  No data sent</div>
+</section>
+<footer><span>POST  /  Low Water</span><a href="https://github.com/reikaa0721/POST">Production source →</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),movie=el('film'),lab=el('lab'),ctx=el('wave').getContext('2d');
+function play(s){movie.controls=true;el('watch').hidden=true;movie.currentTime=s;movie.play().catch(()=>{movie.controls=false;el('watch').hidden=false;el('watch').textContent='Retry playback'})}
+el('watch').onclick=()=>play(0)
+movie.onended=()=>{movie.controls=false;el('watch').hidden=false;movie.load()}
+const times=[0,18,32,44,64,87,108]
+;['Origins','Transition','POST','Intent','Orchestra','Control','Beyond'].forEach((v,i)=>{let b=document.createElement('button');b.textContent='0'+Math.floor(times[i]/60)+':'+String(times[i]%60).padStart(2,'0')+' '+v;b.onclick=()=>play(times[i]);el('chapters').append(b)})
+movie.ontimeupdate=()=>[...el('chapters').children].forEach((b,i)=>b.classList.toggle('active',movie.currentTime>=times[i]&&movie.currentTime<(times[i+1]||120)))
+el('toggle').onclick=()=>{movie.pause();lab.hidden=!lab.hidden;el('theatre').hidden=!lab.hidden;el('toggle').textContent=lab.hidden?'Open studio →':'Back to film ←'}
+let tone=0,paused=false,time=0,prev=0,timer=null
+const tones=[['Sea glass','#67decb','#ffbe83'],['Foam','#c3ddff','#93f6ff'],['Sunset','#fa8b61','#ffeab2'],['Twilight','#af9deb','#fa91c5']]
+tones.forEach(([name,col],i)=>{let b=document.createElement('button');b.style.background=col;b.setAttribute('aria-label',name);b.onclick=()=>{tone=i;el('tone').textContent=name;[...el('colors').children].forEach((v,j)=>v.setAttribute('aria-pressed',i===j))};el('colors').append(b)})
+el('colors').firstChild.click()
+el('gain').oninput=()=>el('amount').textContent=el('gain').value+'%'
+el('freeze').onclick=()=>{paused=!paused;el('freeze').textContent=paused?'Resume':'Pause'}
+function frame(now){
+ if(!paused)time+=Math.min(50,now-prev)*.00164;prev=now
+ if(!lab.hidden){
+ const {cos,sin,PI}=Math,h=20+2.4*el('gain').value,p=time,g=ctx.createLinearGradient(64,0,1330,0)
+ g.addColorStop(0,tones[tone][1]);g.addColorStop(.52,'#fff');g.addColorStop(1,tones[tone][2]);ctx.strokeStyle=g;ctx.lineWidth=1.65;ctx.globalAlpha=.79;ctx.clearRect(0,0,1400,590)
+ for(let j=0;j<62;j++){let v=j/31-1,z=1/(1+.16*v);ctx.beginPath()
+ for(let k=0;k<=225;k++){let u=2*k/225-1,a=(.76+.24*cos(p))*cos(u*PI/2)**1.25;ctx.lineTo(700+600*z*(u+.11*v),295+h*z*(.12*v+a*(.56*sin(5*u+p+v*2)+.27*cos(9*u-v*3+p*.7)+.1*sin(13*u+v+p))))}ctx.stroke()}}
+ requestAnimationFrame(frame)}
+frame(0)
+function expire(){clearTimeout(timer);timer=null;el('grant').textContent='Allow once';el('notice').textContent='Access ended. Photos and voices stayed private.';el('log').textContent+='\n'+new Date().toLocaleTimeString()+'   /   Access ended'}
+el('grant').onclick=()=>{if(timer){expire();return}el('notice').textContent='Light field only. Access ends in 8 seconds.';el('grant').textContent='Revoke';el('log').textContent+='\n'+new Date().toLocaleTimeString()+'   /   Granted once · Light field';timer=setTimeout(expire,8000)}
+</script></html>

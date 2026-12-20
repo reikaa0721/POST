@@ -1,0 +1,10 @@
+import studio as d,skia as s,sculpt
+surface=s.Surface(1920,1080)
+c=d.c=surface.getCanvas()
+d.bg();d.zoom(960,540,1.31,477,36)
+sculpt.draw(c,3.68);c.restore()
+d.logo(100,115,.83,d.ink);d.cap(150,114,'ISLE SYSTEMS     /     2050')
+d.zoom(960,484,.82,-470,10);d.word(10);c.restore()
+d.txt(120,701,'Beyond the screen.',54)
+d.txt(120,768,'Into your life.',54)
+surface.makeImageSnapshot().save('poster.jpg',s.kJPEG,94)
