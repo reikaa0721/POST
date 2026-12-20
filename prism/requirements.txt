@@ -1,0 +1,4 @@
+av==19.1.0
+numpy==2.3.5
+scipy==1.17.0
+skia-python==144.1

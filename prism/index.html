@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0f"><meta property="og:image" content="/poster.jpg">
+<title>POST / 2050 — Prism</title>
+<style>
+*{box-sizing:border-box}body{background:#0b0b0f;color:#f7f7fa;font:16px Arial,Helvetica,sans-serif;margin:0;display:grid;min-height:100svh;place-items:center}main{width:min(94vw,148svh,1550px);padding:18px 0}header,footer,nav,.isle{display:flex;align-items:center;justify-content:space-between}header{padding-bottom:20px}.isle{gap:10px;letter-spacing:-1px;font-weight:900;font-size:24px}svg{width:35px;height:30px}nav{border-radius:40px;background:#232328;padding:5px}button{border:none;font:600 15px Arial;cursor:pointer;background:none;color:#cfcfd9;padding:12px 22px;border-radius:35px}button[aria-pressed=true]{color:#0b0b0f;background:#ccff32}button:focus-visible,a:focus-visible{outline:3px solid #7ae8ff}video{display:block;width:100%;border-radius:22px;aspect-ratio:16/9;background:black}footer{padding:22px 0 0;gap:16px}h1{font-size:clamp(20px,2.3vw,42px);letter-spacing:-.05em;margin:0}a{font-size:16px;color:#a7a7ae;text-decoration:none}a:hover{color:white}::cue{font: 85% sans-serif}
+@media(max-width:650px){header{padding-bottom:16px}.isle{font-size:18px;gap:5px}svg{width:24px}button{font-size:13px;padding:10px 13px}video{border-radius:12px}footer{align-items:flex-start;flex-direction:column;padding-top:18px}a{font-size:14px}}
+</style></head>
+<body><main>
+<header><div class="isle"><svg viewBox="0 0 40 32" aria-hidden="true"><path fill="#25e8b1" d="M0 29 12 3H23L11 29ZM17 29 29 3H40L28 29Z"/></svg>ISLE</div><nav aria-label="Edition"><button data-cut="film" aria-pressed="true">Film · 2 min</button><button data-cut="cut" aria-pressed="false">Spot · 1 min</button></nav></header>
+<video aria-label="POST / 2050" controls playsinline preload="none" poster="poster.jpg" src="film.mp4"><track src="POST-Prism.zh-CN.vtt" kind="subtitles" label="简体中文" srclang="zh-CN"></video>
+<footer><h1>Beyond the screen. Into your life.</h1><a href="https://post-2050-isle.vercel.app/">Original edition ↗</a></footer>
+</main>
+<script>
+const v=document.querySelector('video'),editions=document.querySelectorAll('button')
+editions.forEach(btn=>btn.onclick=()=>{
+ const cut=btn.dataset.cut
+ editions.forEach(b=>b.setAttribute('aria-pressed',String(btn===b)))
+ const cc=v.textTracks[0].mode
+ v.src=cut+'.mp4'
+ document.querySelector('track').src='POST-Prism'+(cut==='cut'?'-60':'')+'.zh-CN.vtt'
+ v.textTracks[0].mode=cc
+ v.play().catch(()=>{})
+})
+</script></body></html>
